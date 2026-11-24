@@ -1,0 +1,14 @@
+current coarse vote 0.6429;  joint head alone 0.6116
+   joint right & vote wrong 6.3%, vote right & joint wrong 9.5%
+
+  PCK     joint w  DINOv2-head x  RADIO-head x   vs current
+  0.6481  1.0      1              1            +65/-52  p=0.267
+  0.6477  1.0      0.5            1            +64/-52  p=0.307
+  0.6469  1.0      1              0.5          +64/-54  p=0.407
+  0.6465  1.5      1              0.5          +79/-70  p=0.512
+  0.6457  0.75     1              1            +52/-45  p=0.543
+  0.6457  1.0      0.5            0.5          +60/-53  p=0.573
+  0.6449  0.25     1              1            +22/-17  p=0.522
+  0.6449  0.5      1              1            +40/-35  p=0.644
+
+  untuned (joint 0.75, keep both heads): 0.6457  +52/-45  p=0.543

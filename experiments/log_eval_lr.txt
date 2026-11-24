@@ -1,0 +1,30 @@
+A. raw ViT-L 798 on the usual crops
+   flip-averaged (usual)   0.5764
+   plain                   0.5463
+   mirrored source         0.5784
+   per-pair oracle         0.6112   (mirror better on 114/392 pairs, worse on 71)
+   per-query oracle        0.6325
+
+   orientation decision            mirror%   PCK    agree w/ oracle
+   pair kp > 0                      62.2%  0.5735   48.8%
+   pair kp > 0.0339                 25.5%  0.5595   63.0%
+   pair kp > 0.052                   9.9%  0.5523   66.2%
+   pair dense > 0                   59.0%  0.5627   46.7%
+   pair dense > 0.0202              26.8%  0.5487   56.9%
+   pair dense > 0.0338              11.0%  0.5463   64.5%
+   pair mnn > 0                     56.4%  0.5619   48.9%
+   pair mnn > 22                    25.3%  0.5523   60.0%
+   pair mnn > 38                    10.5%  0.5523   66.5%
+   query: higher peak               55.3%  0.5667   48.1%
+   -> using 'pair kp > 0'
+
+B1. coarse vote 0.6429; adding a ViT-L map with weight w (sum of others 2.75):
+   w 0.25  plain 0.6385 (+42/-53, p=0.305)   chosen 0.6389 (+38/-48, p=0.332)
+   w 0.5   plain 0.6309 (+58/-88, p=0.016)   chosen 0.6313 (+53/-82, p=0.016)
+   w 1.0   plain 0.6208 (+75/-130, p=0.000)   chosen 0.6253 (+84/-128, p=0.003)
+
+B2. final early-fusion map 0.6401; adding beta * (ViT-L map resampled onto the window):
+   beta 0.1   plain 0.6413 (+32/-29, p=0.798)   chosen 0.6413 (+34/-31, p=0.804)
+   beta 0.25  plain 0.6413 (+62/-59, p=0.856)   chosen 0.6389 (+59/-62, p=0.856)
+   beta 0.5   plain 0.6313 (+81/-103, p=0.121)   chosen 0.6317 (+84/-105, p=0.146)
+   beta 1.0   plain 0.6192 (+107/-159, p=0.002)   chosen 0.6232 (+110/-152, p=0.011)

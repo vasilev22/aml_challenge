@@ -374,6 +374,10 @@ def main():
     build = build_windows if args.windows else build_pairs
 
     def load_features(path):
+        if path.endswith(".npy"):           # disk-backed merged features (merge_features.py), read lazily
+            arr, meta = np.load(path, mmap_mode="r"), json.load(open(path[:-4] + ".json"))
+            return {k: {"fs": torch.from_numpy(arr[i, 0]), "ft": torch.from_numpy(arr[i, 1]),
+                        "rs": tuple(m["rs"]), "rt": tuple(m["rt"])} for i, (k, m) in enumerate(meta.items())}
         feats = torch.load(path)
         for extra in args.extra_features:
             extra_path = extra if "train_" in os.path.basename(path) else os.path.join(

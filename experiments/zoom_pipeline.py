@@ -66,6 +66,13 @@ SD_REPOS = {
     "sd21": "sd2-community/stable-diffusion-2-1",
     "sd15": "stable-diffusion-v1-5/stable-diffusion-v1-5",
 }
+# NVIDIA C-RADIOv4 (agglomerative: distilled from SigLIP2-g, DINOv3-7B and SAM3). Patch 16, takes
+# [0, 1] pixels and normalises internally; trained in bfloat16. NVIDIA Open Model License.
+RADIO_REPOS = {
+    "cradio_v4_h": "nvidia/C-RADIOv4-H",
+    "cradio_v4_so400m": "nvidia/C-RADIOv4-SO400M",
+}
+
 SD_TIMESTEP = int(os.environ.get("SD_TIMESTEP", 261))
 SD_UP_INDEX = int(os.environ.get("SD_UP_INDEX", 1))
 SD_ENSEMBLE = int(os.environ.get("SD_ENSEMBLE", 2))
@@ -94,7 +101,15 @@ class Backbone:
         self.name = name
         self.fp16 = fp16 and DEVICE.type == "cuda"
         self.mean, self.std = IMAGENET_MEAN, IMAGENET_STD
-        if name in HF_DINOV2_REPOS:
+        self.amp_dtype = torch.float16
+        if name in RADIO_REPOS:
+            from transformers import AutoModel
+            self.model = AutoModel.from_pretrained(RADIO_REPOS[name], trust_remote_code=True)
+            self.patch = int(self.model.patch_size)
+            self.mean, self.std = [0.0] * 3, [1.0] * 3          # model expects [0, 1] pixels
+            self.amp_dtype = torch.bfloat16                     # its training precision
+            self.kind = "radio"
+        elif name in HF_DINOV2_REPOS:
             # same weights via Hugging Face (used when Meta's download server is unreachable)
             from transformers import AutoModel
             self.model = AutoModel.from_pretrained(HF_DINOV2_REPOS[name], attn_implementation="sdpa")
@@ -168,8 +183,10 @@ class Backbone:
             features = self._sd_features(x)
             return F.interpolate(features, size=(h, w), mode="bilinear", align_corners=False) \
                 if features.shape[-2:] != (h, w) else features
-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=self.fp16):
-            if self.kind == "dinov2":
+        with torch.autocast(device_type="cuda", dtype=self.amp_dtype, enabled=self.fp16):
+            if self.kind == "radio":
+                tokens = self.model(x)[1]                       # (summary, patch tokens [B, h*w, C])
+            elif self.kind == "dinov2":
                 tokens = self.model.forward_features(x)["x_norm_patchtokens"]
             else:
                 tokens = self.model(pixel_values=x).last_hidden_state[:, self.skip:]

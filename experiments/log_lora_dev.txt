@@ -1,0 +1,23 @@
+392 pairs, fold sizes [np.int64(498), np.int64(500), np.int64(500), np.int64(500), np.int64(497)], tag dinov2_vitb14_r8_res644_e10
+dev: train 313 pairs, validate on fold 1 (79 pairs)
+Using cache found in C:\Users\ivayl/.cache\torch\hub\facebookresearch_dinov2_main
+C:\Users\ivayl/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\Users\ivayl/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\Users\ivayl/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+  frozen backbone val PCK@0.10 0.5240
+Using cache found in C:\Users\ivayl/.cache\torch\hub\facebookresearch_dinov2_main
+  trainable parameters: 0.44M
+  epoch  0 loss 6.759 (76s)  val PCK@0.10 0.4760
+  epoch  1 loss 5.385 (80s)  val PCK@0.10 0.5460
+  epoch  2 loss 4.965 (78s)  val PCK@0.10 0.5360
+  epoch  3 loss 4.776 (78s)  val PCK@0.10 0.5460
+  epoch  4 loss 4.633 (83s)  val PCK@0.10 0.5580
+  epoch  5 loss 4.544 (86s)  val PCK@0.10 0.5400
+  epoch  6 loss 4.423 (87s)  val PCK@0.10 0.5300
+  epoch  7 loss 4.366 (86s)  val PCK@0.10 0.5420
+  epoch  8 loss 4.313 (82s)  val PCK@0.10 0.5260
+  epoch  9 loss 4.317 (79s)  val PCK@0.10 0.5260
+DEV best epoch 5 PCK 0.5580  [963s]

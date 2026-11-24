@@ -1,0 +1,33 @@
+1. coarse: current vote 0.6305 -> with RADIO head 0.75 + raw RADIO 0.5: 0.6429 (fixed 157, broke 126, p = 0.074)
+2. refining with dinov2_vitb14 (train) ...
+2. refining with dinov2_vitl14_hf (train) ...
+2. refining with cradio_v4_h (train) ...
+2. refining with dinov2_vitb14 (test) ...
+2. refining with dinov2_vitl14_hf (test) ...
+2. refining with cradio_v4_h (test) ...
+3. final (refinement windows B 0.75 + L 0.25 + RADIO w, coarse prior alpha):
+   RADIO window 0.0  alpha 0.4: 0.6212
+   RADIO window 0.0  alpha 0.6: 0.6305   <- chosen alpha
+   RADIO window 0.0  alpha 0.8: 0.6357
+   RADIO window 0.25 alpha 0.4: 0.6297
+   RADIO window 0.25 alpha 0.6: 0.6389   <- chosen alpha
+   RADIO window 0.25 alpha 0.8: 0.6393
+   RADIO window 0.5  alpha 0.4: 0.6293
+   RADIO window 0.5  alpha 0.6: 0.6389   <- chosen alpha
+   RADIO window 0.5  alpha 0.8: 0.6421
+   RADIO window 0.75 alpha 0.4: 0.6329
+   RADIO window 0.75 alpha 0.6: 0.6385   <- chosen alpha
+   RADIO window 0.75 alpha 0.8: 0.6405
+   RADIO window 1.0  alpha 0.4: 0.6329
+   RADIO window 1.0  alpha 0.6: 0.6393   <- chosen alpha
+   RADIO window 1.0  alpha 0.8: 0.6393
+   RADIO window 1.5  alpha 0.4: 0.6325
+   RADIO window 1.5  alpha 0.6: 0.6401   <- chosen alpha
+   RADIO window 1.5  alpha 0.8: 0.6405
+
+chosen: RADIO window weight 1.5, alpha 0.6: local PCK 0.6401
+   same coarse, DINOv2 windows only: 0.6305
+   vs DINOv2 pipeline (Kaggle 0.594): 0.6108
+   vs RADIO pipeline: 0.6152
+   vs confidence vote D/R: 0.6236
+saved submissions/early_fusion_DR.csv (577 rows)

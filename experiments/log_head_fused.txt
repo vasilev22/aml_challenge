@@ -1,0 +1,90 @@
+392 pairs, feature dim 2304, fold sizes (queries): [np.int64(498), np.int64(500), np.int64(500), np.int64(500), np.int64(497)]
+raw features (no head) PCK@0.10 = 0.5699
+  fold 0 epoch  0 loss 6.254 tau 0.050 val PCK@0.10 0.5920 *
+  fold 0 epoch  1 loss 5.406 tau 0.050 val PCK@0.10 0.5460
+  fold 0 epoch  2 loss 5.109 tau 0.050 val PCK@0.10 0.5500
+  fold 0 epoch  3 loss 4.965 tau 0.049 val PCK@0.10 0.5280
+  fold 0 epoch  4 loss 4.854 tau 0.049 val PCK@0.10 0.5400
+  fold 0 epoch  5 loss 4.798 tau 0.049 val PCK@0.10 0.5360
+  fold 0 epoch  6 loss 4.725 tau 0.049 val PCK@0.10 0.5540
+  fold 0 epoch  7 loss 4.709 tau 0.049 val PCK@0.10 0.5160
+  fold 0 epoch  8 loss 4.655 tau 0.048 val PCK@0.10 0.5100
+  fold 0 final-fit epoch  0 loss 6.119
+fold 0: epochs chosen on inner fold 1: 1 (inner val 0.5920) -> OUTER PCK@0.10 0.7470  (raw on same fold 0.7470)  [119s]
+  fold 1 epoch  0 loss 5.840 tau 0.050 val PCK@0.10 0.5040 *
+  fold 1 epoch  1 loss 5.010 tau 0.050 val PCK@0.10 0.5120 *
+  fold 1 epoch  2 loss 4.731 tau 0.049 val PCK@0.10 0.5100
+  fold 1 epoch  3 loss 4.607 tau 0.049 val PCK@0.10 0.5100
+  fold 1 epoch  4 loss 4.557 tau 0.049 val PCK@0.10 0.5440 *
+  fold 1 epoch  5 loss 4.505 tau 0.049 val PCK@0.10 0.4860
+  fold 1 epoch  6 loss 4.442 tau 0.049 val PCK@0.10 0.5200
+  fold 1 epoch  7 loss 4.411 tau 0.049 val PCK@0.10 0.5280
+  fold 1 epoch  8 loss 4.386 tau 0.049 val PCK@0.10 0.5000
+  fold 1 epoch  9 loss 4.369 tau 0.048 val PCK@0.10 0.5060
+  fold 1 epoch 10 loss 4.339 tau 0.048 val PCK@0.10 0.5080
+  fold 1 epoch 11 loss 4.319 tau 0.048 val PCK@0.10 0.5360
+  fold 1 epoch 12 loss 4.338 tau 0.048 val PCK@0.10 0.5160
+  fold 1 final-fit epoch  0 loss 6.007
+  fold 1 final-fit epoch  1 loss 5.259
+  fold 1 final-fit epoch  2 loss 4.973
+  fold 1 final-fit epoch  3 loss 4.785
+  fold 1 final-fit epoch  4 loss 4.689
+fold 1: epochs chosen on inner fold 2: 5 (inner val 0.5440) -> OUTER PCK@0.10 0.5540  (raw on same fold 0.5360)  [291s]
+  fold 2 epoch  0 loss 5.821 tau 0.050 val PCK@0.10 0.5780 *
+  fold 2 epoch  1 loss 5.021 tau 0.050 val PCK@0.10 0.5760
+  fold 2 epoch  2 loss 4.733 tau 0.049 val PCK@0.10 0.6040 *
+  fold 2 epoch  3 loss 4.601 tau 0.049 val PCK@0.10 0.6000
+  fold 2 epoch  4 loss 4.523 tau 0.049 val PCK@0.10 0.6140 *
+  fold 2 epoch  5 loss 4.480 tau 0.049 val PCK@0.10 0.5760
+  fold 2 epoch  6 loss 4.433 tau 0.049 val PCK@0.10 0.5880
+  fold 2 epoch  7 loss 4.387 tau 0.049 val PCK@0.10 0.5840
+  fold 2 epoch  8 loss 4.364 tau 0.049 val PCK@0.10 0.6120
+  fold 2 epoch  9 loss 4.333 tau 0.048 val PCK@0.10 0.5840
+  fold 2 epoch 10 loss 4.323 tau 0.048 val PCK@0.10 0.5780
+  fold 2 epoch 11 loss 4.309 tau 0.048 val PCK@0.10 0.5920
+  fold 2 epoch 12 loss 4.295 tau 0.048 val PCK@0.10 0.5820
+  fold 2 final-fit epoch  0 loss 5.775
+  fold 2 final-fit epoch  1 loss 5.054
+  fold 2 final-fit epoch  2 loss 4.763
+  fold 2 final-fit epoch  3 loss 4.621
+  fold 2 final-fit epoch  4 loss 4.541
+fold 2: epochs chosen on inner fold 3: 5 (inner val 0.6140) -> OUTER PCK@0.10 0.4960  (raw on same fold 0.5140)  [462s]
+  fold 3 epoch  0 loss 5.799 tau 0.050 val PCK@0.10 0.4889 *
+  fold 3 epoch  1 loss 5.043 tau 0.050 val PCK@0.10 0.5111 *
+  fold 3 epoch  2 loss 4.784 tau 0.050 val PCK@0.10 0.5050
+  fold 3 epoch  3 loss 4.685 tau 0.049 val PCK@0.10 0.5131 *
+  fold 3 epoch  4 loss 4.583 tau 0.049 val PCK@0.10 0.4909
+  fold 3 epoch  5 loss 4.549 tau 0.049 val PCK@0.10 0.4909
+  fold 3 epoch  6 loss 4.535 tau 0.049 val PCK@0.10 0.4930
+  fold 3 epoch  7 loss 4.487 tau 0.049 val PCK@0.10 0.4728
+  fold 3 epoch  8 loss 4.452 tau 0.049 val PCK@0.10 0.5111
+  fold 3 epoch  9 loss 4.440 tau 0.048 val PCK@0.10 0.4567
+  fold 3 epoch 10 loss 4.396 tau 0.048 val PCK@0.10 0.4970
+  fold 3 epoch 11 loss 4.378 tau 0.048 val PCK@0.10 0.4829
+  fold 3 final-fit epoch  0 loss 5.926
+  fold 3 final-fit epoch  1 loss 5.191
+  fold 3 final-fit epoch  2 loss 4.920
+  fold 3 final-fit epoch  3 loss 4.769
+fold 3: epochs chosen on inner fold 4: 4 (inner val 0.5131) -> OUTER PCK@0.10 0.5900  (raw on same fold 0.5740)  [615s]
+  fold 4 epoch  0 loss 6.116 tau 0.050 val PCK@0.10 0.7410 *
+  fold 4 epoch  1 loss 5.311 tau 0.050 val PCK@0.10 0.7550 *
+  fold 4 epoch  2 loss 4.996 tau 0.049 val PCK@0.10 0.7570 *
+  fold 4 epoch  3 loss 4.813 tau 0.049 val PCK@0.10 0.7610 *
+  fold 4 epoch  4 loss 4.767 tau 0.049 val PCK@0.10 0.7369
+  fold 4 epoch  5 loss 4.715 tau 0.049 val PCK@0.10 0.7309
+  fold 4 epoch  6 loss 4.664 tau 0.049 val PCK@0.10 0.7229
+  fold 4 epoch  7 loss 4.612 tau 0.048 val PCK@0.10 0.7169
+  fold 4 epoch  8 loss 4.588 tau 0.048 val PCK@0.10 0.7189
+  fold 4 epoch  9 loss 4.563 tau 0.048 val PCK@0.10 0.7329
+  fold 4 epoch 10 loss 4.548 tau 0.048 val PCK@0.10 0.7108
+  fold 4 epoch 11 loss 4.548 tau 0.048 val PCK@0.10 0.7329
+  fold 4 final-fit epoch  0 loss 5.854
+  fold 4 final-fit epoch  1 loss 5.123
+  fold 4 final-fit epoch  2 loss 4.862
+  fold 4 final-fit epoch  3 loss 4.704
+fold 4: epochs chosen on inner fold 0: 4 (inner val 0.7610) -> OUTER PCK@0.10 0.5070  (raw on same fold 0.4789)  [769s]
+
+OUT-OF-FOLD head PCK@0.10 = 0.5788   vs raw 0.5699
+Saved cache\simmaps\train_head_conv_h384_o256_nested_fused.pt
+Saved cache\simmaps\test_head_conv_h384_o256_nested_fused.pt
+done in 782s
