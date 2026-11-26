@@ -45,9 +45,10 @@ VAL_WINDOW = ("window", 2, 0.05)
 # ============================================================
 
 class Head(nn.Module):
-    def __init__(self, cin, hidden=384, out=256, dropout=0.1, arch="conv"):
+    def __init__(self, cin, hidden=384, out=256, dropout=0.1, arch="conv", coord=False):
         super().__init__()
-        self.inp = nn.Conv2d(cin, hidden, 1)
+        self.coord = coord
+        self.inp = nn.Conv2d(cin + (2 if coord else 0), hidden, 1)
         if arch == "conv":
             self.ctx = nn.Sequential(
                 nn.GELU(), nn.Dropout2d(dropout),
@@ -62,7 +63,15 @@ class Head(nn.Module):
         self.log_tau = nn.Parameter(torch.tensor(float(np.log(0.05))))
 
     def forward(self, x):
-        h = self.inp(x)
+        if self.coord:   # normalised (x, y) position in the crop: lets the head use the crop alignment
+            b, _, gh, gw = x.shape
+            ys = torch.linspace(-1, 1, gh, device=x.device, dtype=x.dtype)
+            xs = torch.linspace(-1, 1, gw, device=x.device, dtype=x.dtype)
+            yy, xx = torch.meshgrid(ys, xs, indexing="ij")
+            pos = torch.stack([xx, yy])[None].expand(b, -1, -1, -1)
+            h = self.inp(torch.cat([x, pos], dim=1))
+        else:
+            h = self.inp(x)
         h = h + self.ctx(h)
         return F.normalize(self.out(F.gelu(h)) + self.skip(x), dim=1)
 
@@ -268,7 +277,7 @@ def train_fold(train_items, val_items, cin, args, fold, fixed_epochs=None):
     """Early stopping on val_items, or (fixed_epochs) train exactly that many epochs without
     looking at any validation data. Returns (model, best_val, best_epoch)."""
     torch.manual_seed(args.seed + fold)
-    model = Head(cin, args.hidden, args.out, args.dropout, args.arch).to(DEVICE)
+    model = Head(cin, args.hidden, args.out, args.dropout, args.arch, args.coord).to(DEVICE)
     decay = [p for n, p in model.named_parameters() if n != "log_tau"]
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": args.wd},
                              {"params": [model.log_tau], "weight_decay": 0.0}], lr=args.lr)
@@ -342,6 +351,8 @@ def main():
     parser.add_argument("--data_dir", default="data")
     parser.add_argument("--cache_dir", default="cache")
     parser.add_argument("--arch", choices=["conv", "linear"], default="conv")
+    parser.add_argument("--coord", action="store_true",
+                        help="append normalised x,y position channels to the head input")
     parser.add_argument("--hidden", type=int, default=384)
     parser.add_argument("--out", type=int, default=256)
     parser.add_argument("--dropout", type=float, default=0.1)#0.1 previous
@@ -370,7 +381,8 @@ def main():
     tag = args.tag or f"{args.arch}_h{args.hidden}_o{args.out}" + ("_norev" if args.no_reverse else "") \
         + ("_noflip" if args.no_flip else "") + ("_nested" if args.nested else "") \
         + ({"best": "", "one_se": "_1se", "fixed": f"_fix{args.fixed_epochs}"}[args.select]) \
-        + ("_win" if args.windows else "") + ("_fused" if args.extra_features else "")
+        + ("_win" if args.windows else "") + ("_fused" if args.extra_features else "") \
+        + ("_coord" if args.coord else "")
     build = build_windows if args.windows else build_pairs
 
     def load_features(path):
